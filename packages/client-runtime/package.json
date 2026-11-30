@@ -559,6 +559,10 @@
       "types": "./src/threadPullRequestCompatibility.ts",
       "default": "./src/threadPullRequestCompatibility.ts"
     },
+    "./direct-conversation": {
+      "types": "./src/directConversation.ts",
+      "default": "./src/directConversation.ts"
+    },
     "./file-preview": {
       "types": "./src/filePreview.ts",
       "default": "./src/filePreview.ts"

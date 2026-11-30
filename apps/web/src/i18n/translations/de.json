@@ -13282,5 +13282,10 @@
   "47d674b1232b75b5": "{count, plural, =1 {Pull Requests gesucht} other {{count}-mal nach Pull Requests gesucht}}",
   "bd9130b2a7ca2500": "{count, plural, =1 {Versucht, nach Pull Requests zu suchen} other {{count}-mal versucht, nach Pull Requests zu suchen}}",
   "f0dd2a6ab5be5bf0": "{status, select, inProgress {Pull Requests werden gesucht} completed {Pull Requests gesucht} failed {Suche nach Pull Requests fehlgeschlagen} declined {Suche nach Pull Requests abgelehnt} stopped {Suche nach Pull Requests beendet} other {Pull Requests werden gesucht}}",
-  "13f59e7c640e8c65": "Nur meine Fragen und Antworten"
+  "13f59e7c640e8c65": "Nur meine Fragen und Antworten",
+  "61e905346c58af3c": "{state, select, on {Nur meine Fragen und Antworten: An} other {Nur meine Fragen und Antworten: Aus}}",
+  "a2931ea0fb0cf9d5": "Nur meine Fragen und Antworten: Umschalten",
+  "1cc5e9ff279bf149": "Zeigt in jedem Thread nur die Nachrichten, die Sie gesendet haben, und die Antworten darauf. Nachrichten anderer Agenten oder Zeitpläne bleiben im Thread und kehren zurück, wenn dies ausgeschaltet ist.",
+  "09aa5f916f91ba7d": "Nur meine Fragen und Antworten auf Standard zurücksetzen",
+  "260ced7ad2120fe9": "filter ausblenden agent nachrichten pm koordinator threads direkte unterhaltung meine fragen"
 }

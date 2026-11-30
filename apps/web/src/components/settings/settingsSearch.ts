@@ -547,6 +547,14 @@ export const SETTINGS_SEARCH_ITEMS = [
     ],
   },
   {
+    id: "direct-conversation-only",
+    title: msg("Only my questions and replies"),
+    to: "/settings/chat",
+    searchTerms: [
+      msg("filter hide agent messages pm coordinator threads direct conversation my questions"),
+    ],
+  },
+  {
     id: "screen-reader-announcements",
     title: msg("Screen reader announcements"),
     to: "/settings/chat",

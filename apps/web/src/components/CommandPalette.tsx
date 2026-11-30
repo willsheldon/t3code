@@ -75,6 +75,7 @@ import {
   MessageSquareDashedIcon,
   LinkIcon,
   MessageSquareIcon,
+  MessageSquareTextIcon,
   PaletteIcon,
   RotateCcwIcon,
   SettingsIcon,
@@ -119,7 +120,7 @@ import {
   copyPromptLink,
   promptLinkRepositoryOf,
 } from "./promptLinks/copyPromptLink";
-import { useClientSettings } from "../hooks/useSettings";
+import { getClientSettings, updateClientSettings, useClientSettings } from "../hooks/useSettings";
 import { useStableCallback } from "../hooks/useStableCallback";
 import { readLocalApi } from "../localApi";
 import { configuredHostedAppUrl } from "../hostedPairing";
@@ -1858,6 +1859,28 @@ function OpenCommandPaletteDialog(props: {
       },
     });
   }
+
+  actionItems.push({
+    kind: "action",
+    value: "action:direct-conversation-only",
+    searchTerms: [
+      "only my questions",
+      "replies",
+      "filter",
+      "hide",
+      "agent messages",
+      "pm",
+      "direct",
+    ],
+    title: gt("Only my questions and replies"),
+    icon: <MessageSquareTextIcon className={ITEM_ICON_CLASS} />,
+    shortcutCommand: "directConversation.toggle",
+    run: async () => {
+      await updateClientSettings({
+        directConversationOnly: !getClientSettings().directConversationOnly,
+      });
+    },
+  });
 
   actionItems.push({
     kind: "action",

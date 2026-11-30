@@ -2,6 +2,7 @@ import type {
   ThreadPendingApproval,
   ThreadPendingUserInput,
 } from "@t3tools/client-runtime/state/thread-requests";
+import { filterDirectConversation } from "@t3tools/client-runtime/direct-conversation";
 import { linkRequestTargetName } from "@t3tools/client-runtime/link-request";
 import { turnItemIsWorkspacePreparation } from "@t3tools/client-runtime/state/turn-item-presentation";
 import { formatSubagentDisplayTitle } from "@t3tools/client-runtime/state/subagent-display";
@@ -1540,6 +1541,16 @@ function staysOutOfFold(entry: ThreadFeedEntry): boolean {
 
 function feedEntryRunId(entry: ThreadFeedEntry): RunId | null {
   return entry.type === "message" ? (entry.message.runId ?? null) : entry.runId;
+}
+
+export function filterDirectConversationFeed(
+  feed: ReadonlyArray<ThreadFeedEntry>,
+): ReadonlyArray<ThreadFeedEntry> {
+  return filterDirectConversation(
+    feed,
+    (entry) => (entry.type === "message" ? entry.message : null),
+    feedEntryRunId,
+  );
 }
 
 function isUserMessageEntry(entry: ThreadFeedEntry | undefined): boolean {

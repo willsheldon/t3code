@@ -10,6 +10,7 @@ import { overlayModeForCommand } from "../components/CommandPalette.logic";
 import { APPEARANCE_OPTIONS, notifyThemeSaveFailure } from "../components/CommandPaletteThemeItems";
 import { toggleThemeEditorForTheme } from "../components/settings/themeEditorStore";
 import { toastManager } from "../components/ui/toast";
+import { getClientSettings, updateClientSettings } from "../hooks/useSettings";
 import { getThemeSnapshot, setAppearanceMode } from "../hooks/useTheme";
 import { m } from "../i18n/messages";
 import { selectActiveRightPanel, useRightPanelStore } from "../rightPanelStore";
@@ -82,6 +83,22 @@ export function installCommandPaletteCommands(
               "{mode, select, system {Appearance: System} light {Appearance: Light} other {Appearance: Dark}}",
             ),
             { mode: nextMode },
+          ),
+          timeout: 1500,
+        });
+      },
+      "directConversation.toggle": (event) => {
+        consume(event);
+        if (event.repeat) return;
+        const next = !getClientSettings().directConversationOnly;
+        void updateClientSettings({ directConversationOnly: next });
+        toastManager.add({
+          id: "direct-conversation-toggle",
+          title: m(
+            msg(
+              "{state, select, on {Only my questions and replies: On} other {Only my questions and replies: Off}}",
+            ),
+            { state: next ? "on" : "off" },
           ),
           timeout: 1500,
         });

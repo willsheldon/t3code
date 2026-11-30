@@ -13290,5 +13290,10 @@
   "47d674b1232b75b5": "{count, plural, =1 {Wyszukano pull requesty} other {Wyszukano pull requesty {count} razy}}",
   "bd9130b2a7ca2500": "{count, plural, =1 {Podjęto próbę wyszukania pull requestów} few {Podjęto {count} próby wyszukania pull requestów} other {Podjęto {count} prób wyszukania pull requestów}}",
   "f0dd2a6ab5be5bf0": "{status, select, inProgress {Wyszukiwanie pull requestów} completed {Wyszukano pull requesty} failed {Nie udało się wyszukać pull requestów} declined {Odrzucono wyszukiwanie pull requestów} stopped {Przerwano wyszukiwanie pull requestów} other {Wyszukiwanie pull requestów}}",
-  "13f59e7c640e8c65": "Tylko moje pytania i odpowiedzi"
+  "13f59e7c640e8c65": "Tylko moje pytania i odpowiedzi",
+  "61e905346c58af3c": "{state, select, on {Tylko moje pytania i odpowiedzi: włączone} other {Tylko moje pytania i odpowiedzi: wyłączone}}",
+  "a2931ea0fb0cf9d5": "Tylko moje pytania i odpowiedzi: przełącz",
+  "1cc5e9ff279bf149": "W każdym wątku pokazuje tylko wysłane przez Ciebie wiadomości i odpowiedzi na nie. Wiadomości od innych agentów lub harmonogramów pozostają w wątku i wracają po wyłączeniu tej opcji.",
+  "09aa5f916f91ba7d": "Przywróć domyślne ustawienie opcji „Tylko moje pytania i odpowiedzi”",
+  "260ced7ad2120fe9": "filtr ukryj wiadomości agentów pm koordynator wątki bezpośrednia rozmowa moje pytania"
 }

@@ -600,6 +600,9 @@ export function useSettingsRestore(onRestored?: () => void) {
     ...(settings.toolCallVisibility !== DEFAULT_UNIFIED_SETTINGS.toolCallVisibility
       ? [gt("Tool calls in chat")]
       : []),
+    ...(settings.directConversationOnly !== DEFAULT_UNIFIED_SETTINGS.directConversationOnly
+      ? [gt("Only my questions and replies")]
+      : []),
     ...(settings.screenReaderAnnouncements !== DEFAULT_UNIFIED_SETTINGS.screenReaderAnnouncements
       ? [gt("Screen reader announcements")]
       : []),
@@ -731,6 +734,7 @@ export function useSettingsRestore(onRestored?: () => void) {
       followUpBehavior: DEFAULT_UNIFIED_SETTINGS.followUpBehavior,
       sideThreadOpenTarget: DEFAULT_UNIFIED_SETTINGS.sideThreadOpenTarget,
       toolCallVisibility: DEFAULT_UNIFIED_SETTINGS.toolCallVisibility,
+      directConversationOnly: DEFAULT_UNIFIED_SETTINGS.directConversationOnly,
       screenReaderAnnouncements: DEFAULT_UNIFIED_SETTINGS.screenReaderAnnouncements,
       screenReaderWindowTitle: DEFAULT_UNIFIED_SETTINGS.screenReaderWindowTitle,
       environmentIdentificationMode: DEFAULT_UNIFIED_SETTINGS.environmentIdentificationMode,
@@ -1472,6 +1476,7 @@ export function ChatSettingsPanel() {
 
       <SettingsSection id="activity" title={gt("Activity")}>
         <ToolCallVisibilityRow />
+        <DirectConversationOnlyRow />
       </SettingsSection>
 
       <SettingsSection id="screen-reader" title={gt("Screen reader")}>
@@ -1533,6 +1538,42 @@ function ToolCallVisibilityRow() {
             ))}
           </SelectPopup>
         </Select>
+      }
+    />
+  );
+}
+
+function DirectConversationOnlyRow() {
+  const setting = useSearchableSetting();
+  const gt = useGT();
+  const settings = useScopedSettings();
+  const updateSettings = useUpdateScopedSettings();
+  return (
+    <SettingsRow
+      {...setting("direct-conversation-only")}
+      description={gt(
+        "In every thread, show only the messages you sent and the replies to them. Messages other agents or schedules send stay in the thread and return when this is off.",
+      )}
+      resetAction={
+        settings.directConversationOnly !== DEFAULT_UNIFIED_SETTINGS.directConversationOnly ? (
+          <SettingResetButton
+            ariaLabel={gt("Reset only my questions and replies to default")}
+            onClick={() =>
+              updateSettings({
+                directConversationOnly: DEFAULT_UNIFIED_SETTINGS.directConversationOnly,
+              })
+            }
+          />
+        ) : null
+      }
+      control={
+        <Switch
+          checked={settings.directConversationOnly}
+          onCheckedChange={(checked) =>
+            updateSettings({ directConversationOnly: Boolean(checked) })
+          }
+          aria-label={gt("Only my questions and replies")}
+        />
       }
     />
   );

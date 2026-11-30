@@ -13282,5 +13282,10 @@
   "47d674b1232b75b5": "{count, plural, =1 {Pull requests recherchées} other {Recherche de pull requests effectuée {count} fois}}",
   "bd9130b2a7ca2500": "{count, plural, =1 {Tentative de recherche de pull requests} other {{count} tentatives de recherche de pull requests}}",
   "f0dd2a6ab5be5bf0": "{status, select, inProgress {Recherche de pull requests} completed {Pull requests recherchées} failed {Échec de la recherche de pull requests} declined {Recherche de pull requests refusée} stopped {Recherche de pull requests arrêtée} other {Recherche de pull requests}}",
-  "13f59e7c640e8c65": "Uniquement mes questions et réponses"
+  "13f59e7c640e8c65": "Uniquement mes questions et réponses",
+  "61e905346c58af3c": "{state, select, on {Uniquement mes questions et réponses : activé} other {Uniquement mes questions et réponses : désactivé}}",
+  "a2931ea0fb0cf9d5": "Uniquement mes questions et réponses : basculer",
+  "1cc5e9ff279bf149": "Dans chaque fil, n'affiche que les messages que vous avez envoyés et leurs réponses. Les messages d'autres agents ou de planifications restent dans le fil et reviennent quand l'option est désactivée.",
+  "09aa5f916f91ba7d": "Rétablir la valeur par défaut de « Uniquement mes questions et réponses »",
+  "260ced7ad2120fe9": "filtre masquer messages agents pm coordinateur fils conversation directe mes questions"
 }

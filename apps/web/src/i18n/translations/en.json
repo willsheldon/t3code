@@ -13290,5 +13290,10 @@
   "47d674b1232b75b5": "{count, plural, =1 {Searched pull requests} other {Searched pull requests {count} times}}",
   "bd9130b2a7ca2500": "{count, plural, =1 {Tried to search pull requests} other {Tried to search pull requests {count} times}}",
   "f0dd2a6ab5be5bf0": "{status, select, inProgress {Searching pull requests} completed {Searched pull requests} failed {Failed to search pull requests} declined {Declined to search pull requests} stopped {Stopped searching pull requests} other {Searching pull requests}}",
-  "13f59e7c640e8c65": "Only my questions and replies"
+  "13f59e7c640e8c65": "Only my questions and replies",
+  "61e905346c58af3c": "{state, select, on {Only my questions and replies: On} other {Only my questions and replies: Off}}",
+  "a2931ea0fb0cf9d5": "Only My Questions and Replies: Toggle",
+  "1cc5e9ff279bf149": "In every thread, show only the messages you sent and the replies to them. Messages other agents or schedules send stay in the thread and return when this is off.",
+  "09aa5f916f91ba7d": "Reset only my questions and replies to default",
+  "260ced7ad2120fe9": "filter hide agent messages pm coordinator threads direct conversation my questions"
 }
